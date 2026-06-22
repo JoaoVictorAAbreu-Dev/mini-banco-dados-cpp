@@ -1,0 +1,9 @@
+build/
+out/
+data/
+*.exe
+*.o
+*.obj
+*.log
+.vscode/
+.idea/
