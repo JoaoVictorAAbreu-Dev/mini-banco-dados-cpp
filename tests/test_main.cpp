@@ -9,7 +9,8 @@ int main() {
         std::cerr << "put failed\n";
         return EXIT_FAILURE;
     }
-    if (db.get("language") != "cpp") {
+    std::string value;
+    if (!db.get("language", value) || value != "cpp") {
         std::cerr << "get failed\n";
         return EXIT_FAILURE;
     }

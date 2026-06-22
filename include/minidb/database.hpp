@@ -27,11 +27,15 @@ public:
     bool compact();
 
     bool exists(const std::string& key) const;
-    std::string get(const std::string& key) const;
+    bool get(const std::string& key, std::string& value) const;
     std::vector<Entry> list() const;
     Stats stats() const;
 
 private:
+    bool append_record(const std::string& operation, const std::string& key, const std::string& value) const;
+    bool apply_record(const std::string& line);
+    bool validate_key(const std::string& key) const;
+
     std::string data_file_;
     std::map<std::string, std::string> index_;
     Stats stats_;
